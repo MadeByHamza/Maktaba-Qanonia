@@ -19,7 +19,7 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
         <p class="lede rise" style="--i:2">نصوص قانونية رسمية، من الدستور إلى المدونات والمساطر، في قارئ واحد: افتح النص، تنقّل في أبوابه، وابحث في كل المواد. بلا حساب، وبلا إعلانات.</p>
         <div class="hero-actions rise" style="--i:3">
           <a class="btn btn-gold" href={`${base}/library`}>تصفح النصوص</a>
-          <a class="btn btn-ghost" href="#download">تحميل التطبيق</a>
+          <a class="btn btn-ghost" href={`${base}/download`}>تحميل التطبيق</a>
         </div>
         <div class="facts rise" style="--i:4">
           <span><i class="dot"></i><span dir="ltr">{docs.length}</span> نصاً رسمياً</span>
@@ -37,7 +37,7 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section" id="texts">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -62,10 +62,11 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
       <div class="dl">
         <div class="txt">
           <h3>التطبيق على أندرويد <span class="badge">نسخة تجريبية <span dir="ltr">{APK_VERSION}</span></span></h3>
-          <p>نفس النصوص في تطبيق يعمل دون اتصال. ملف APK يُنصَّب يدوياً خارج Google Play، للهواتف <span dir="ltr">arm64</span>. النسخة التجريبية قد تتغير أو تتوقف.</p>
+          <p>ملف APK يُثبَّت يدوياً خارج Google Play، ويحمل النصوص نفسها دون اتصال. الحجم والشروط وخطوات التثبيت في صفحة التحميل.</p>
         </div>
-        <a class="btn btn-outline" href={APK_URL} download>تحميل APK</a>
+        <a class="btn btn-outline" href={`${base}/download`}>صفحة التحميل</a>
       </div>
     </div>
   </section>
+
 </Base>
