@@ -1,13 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { stats, SPINE, NUM } from '../lib/library';
+import { stats, SPINE, NUM, flattenChapters } from '../lib/library';
 import { APK_URL, APK_VERSION } from '../config';
 
 const { docs, articles } = stats();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const constitution = docs.find((d) => d.id === 'constitution')!;
-const first = constitution.articles[0];
-const card = first.text.split('تستند الأمة')[0].trim();
+
+// One article from each text, in the library's own order: the card walks every text
+// once before any of them comes back, and nothing repeats back to back.
+const featured = docs.map((d) => {
+  const chapters = flattenChapters(d);
+  const a = d.articles[0];
+  const ch = chapters.find((c) => c.articles.includes(a)) ?? chapters[0];
+  return { d, a, ch };
+});
 const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></svg>`;
 ---
 <Base title="المكتبة القانونية — القانون المغربي في مكان واحد">
@@ -28,11 +34,19 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
           <span><i class="dot"></i>لا يُجمع شيء عنك</span>
         </div>
       </div>
-      <div class="paper-card rise" style="--i:2">
-        <div class="paper-head"><span>الدستور · الفصل <span dir="ltr">{first.number}</span></span><Fragment set:html={star} /></div>
-        <h3>{first.chapter_path[0]}</h3>
-        <p>{card}</p>
-        <div class="paper-foot"><Fragment set:html={star} /> <span>من نص الدستور كما هو في التطبيق، بلا تعديل</span></div>
+      <div class="paper-rot rise" style="--i:2">
+        {featured.map(({ d, a, ch }, i) => (
+          <a
+            class={`paper-card paper-item${i === 0 ? ' on' : ''}`}
+            href={`${base}/${d.id}/${ch.slug}#m-${a.number}`}
+            aria-label={`${d.label} · ${d.term} ${a.number}`}
+          >
+            <div class="paper-head"><span>{d.label} · {d.term} <span dir="ltr">{a.number}</span></span><Fragment set:html={star} /></div>
+            <h3>{a.chapter_path[a.chapter_path.length - 1] || ch.title}</h3>
+            <p class="clamp">{a.text}</p>
+            <div class="paper-foot"><Fragment set:html={star} /> <span>من نص {d.label} كما هو، بلا تعديل</span></div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -69,4 +83,21 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
     </div>
   </section>
 
+  <script>
+    const cards = Array.from(document.querySelectorAll('.paper-item'));
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (cards.length > 1 && !calm.matches) {
+      let i = 0;
+      let timer = 0;
+      const next = () => {
+        cards[i].classList.remove('on');
+        i = (i + 1) % cards.length;
+        cards[i].classList.add('on');
+      };
+      const start = () => { if (!timer) timer = window.setInterval(next, 6500); };
+      const stop = () => { window.clearInterval(timer); timer = 0; };
+      start();
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    }
+  </script>
 </Base>
