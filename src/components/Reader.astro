@@ -46,20 +46,20 @@ const visible = chapters.filter((c) => c.path.length <= path.length && inPath(c)
     </aside>
 
     <div class="article-col">
-      <article class="article-card" data-pagefind-body data-pagefind-filter={`text:${doc.label}`}>
-        <div class="crumbs">
+      <article class="article-card">
+        <div class="crumbs" data-pagefind-ignore>
           <span>{doc.label}</span>
           {current.path.map((p) => (<><span class="sep">›</span><span>{p}</span></>))}
         </div>
-        <h2>{current.title}</h2>
+        <h2 data-pagefind-ignore>{current.title}</h2>
         {current.articles.length === 0 && (
-          <p class="art-text" style="font-size:17px;color:#5B665F">هذا الباب لا يحوي مواد مباشرة. اختر أحد أقسامه من الفهرس.</p>
+          <p class="art-text" style="font-size:17px;color:#5B665F" data-pagefind-ignore>هذا الباب لا يحوي مواد مباشرة. اختر أحد أقسامه من الفهرس.</p>
         )}
         {current.articles.map((a) => (
-          <div class="art-block" id={`m-${a.number}`} data-pagefind-meta={`ref:${doc.term} ${a.number}`}>
-            <div class="art-badge"><Fragment set:html={star} /> {doc.term} <b dir="ltr">{a.number}</b></div>
+          <div class="art-block" id={`m-${a.number}`} data-pagefind-body data-pagefind-meta={`ref:${doc.label} · ${doc.term} ${a.number}`}>
+            <div class="art-badge" data-pagefind-ignore><Fragment set:html={star} /> {doc.term} <b dir="ltr">{a.number}</b></div>
             <p class="art-text">{a.text}</p>
-            {a.amendment_note && <p class="art-note">{a.amendment_note}</p>}
+            {a.amendment_note && <p class="art-note" data-pagefind-ignore>{a.amendment_note}</p>}
           </div>
         ))}
       </article>
