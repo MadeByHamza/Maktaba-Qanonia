@@ -244,13 +244,14 @@ html[data-theme="sepia"] .art-text{color:#2B2416}
 .prose h2{font-family:'Amiri';font-size:26px;color:#12271F;margin:30px 0 10px;line-height:1.5}
 .prose h2:first-child{margin-top:0}
 .prose p{font-size:14.5px;line-height:2.05;color:#33413A;margin:0 0 12px}
-.prose ul{margin:0 0 12px;padding-inline-start:18px;font-size:14.5px;line-height:2;color:#33413A}
-.prose li{margin-bottom:7px}
+.prose ul{margin:0 0 12px;padding-inline-start:22px;list-style:disc;font-size:14.5px;line-height:2;color:#33413A}
+.prose li{margin-bottom:9px}
+.prose li::marker{color:#C9A45C}
 .prose b{color:#12271F;font-weight:600}
 .about-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start;padding-block:6px 4px}
 .side-card{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:20px 22px;position:sticky;top:92px}
 .side-card h3{font-family:'Amiri';font-size:20px;margin:0 0 14px;color:#14241E}
-.side-card dl{display:grid;grid-template-columns:1fr auto;gap:11px 14px;margin:0;font-size:13px}
+.side-card dl{display:grid;grid-template-columns:1fr auto;gap:11px 18px;margin:0;font-size:13px}
 .side-card dt{color:var(--ink2)}
 .side-card dd{margin:0;color:#14241E;font-weight:600}
 
@@ -282,7 +283,7 @@ html[data-theme="sepia"] .art-text{color:#2B2416}
 @media (max-width:900px){
   .about-grid{grid-template-columns:1fr;gap:22px}
   .side-card{position:static;order:-1}
-  .side-card dl{grid-template-columns:auto auto 1fr auto;gap:8px 12px}
+  .side-card dl{gap:9px 14px}
 }
 @media (max-width:680px){
   .dl-hero{padding:24px 20px;border-radius:14px}
