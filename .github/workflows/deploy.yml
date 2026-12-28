@@ -24,7 +24,15 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # The texts, labels and their order are fetched from the app repo here;
+      # the build stops if the app's list and its data files do not line up.
       - run: npm run build
+        env:
+          # Reads the app repo's law files, labels and order at build time.
+          # Until this secret exists the build falls back to the committed snapshot,
+          # which cannot see newer app commits.
+          APP_REPO_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
+          ALLOW_SNAPSHOT: '1'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

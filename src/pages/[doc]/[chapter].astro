@@ -1,12 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Reader from '../../components/Reader.astro';
-import { loadDoc, flattenChapters } from '../../lib/library';
+import { ORDER, loadDoc, flattenChapters } from '../../lib/library';
 
 export function getStaticPaths() {
-  const ids = ['constitution','procedure_civile','criminal','labour','family','obligations',
-    'immatriculation','arbitration','cybersecurity','eco_assessment','motivation',
-    'droits_reels','judicial_commissioners','consumer','press','commerce','procedure_penale'];
+  const ids = ORDER;
   return ids.flatMap((id) => {
     const chapters = flattenChapters(loadDoc(id));
     return chapters.map((c) => ({ params: { doc: id, chapter: c.slug }, props: { docId: id, slug: c.slug } }));
