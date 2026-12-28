@@ -81,29 +81,37 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
   </section>
 
   <script>
-    const rot = document.querySelector('.paper-rot');
-    if (rot) {
+    // The featured card. It is torn down before every swap and rebuilt on every
+    // page load, so returning to the home page never stacks a second timer.
+    let timer = 0;
+    let fit = null;
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = 0;
+    };
+    const start = () => {
+      stop();
+      fit = null;
+      const rot = document.querySelector('.paper-rot');
+      if (!rot) return;
       const cards = Array.from(rot.querySelectorAll('.paper-item'));
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (cards.length > 1 && !calm.matches) {
-        let i = Math.max(0, cards.findIndex((c) => c.classList.contains('on')));
-        const fit = () => { rot.style.height = cards[i].offsetHeight + 'px'; };
-        fit();
-        rot.classList.add('ready');
-        const next = () => {
-          cards[i].classList.remove('on');
-          i = (i + 1) % cards.length;
-          rot.style.height = cards[i].offsetHeight + 'px';
-          cards[i].classList.add('on');
-        };
-        let timer = 0;
-        const start = () => { if (!timer) timer = window.setInterval(next, 6500); };
-        const stop = () => { window.clearInterval(timer); timer = 0; };
-        start();
-        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-        window.addEventListener('resize', fit);
-        if (document.fonts) document.fonts.ready.then(fit);
-      }
-    }
+      if (cards.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let i = Math.max(0, cards.findIndex((c) => c.classList.contains('on')));
+      fit = () => { rot.style.height = cards[i].offsetHeight + 'px'; };
+      fit();
+      rot.classList.add('ready');
+      timer = window.setInterval(() => {
+        cards[i].classList.remove('on');
+        i = (i + 1) % cards.length;
+        rot.style.height = cards[i].offsetHeight + 'px';
+        cards[i].classList.add('on');
+      }, 6500);
+    };
+    document.addEventListener('astro:page-load', start);
+    document.addEventListener('astro:before-swap', stop);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    window.addEventListener('resize', () => { if (fit) fit(); });
+    if (document.fonts) document.fonts.ready.then(() => { if (fit) fit(); });
+    start();
   </script>
 </Base>
