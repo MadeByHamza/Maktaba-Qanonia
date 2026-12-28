@@ -315,15 +315,18 @@ html[data-theme="dark"] .steps li::before{background:rgba(201,164,92,.2);color:#
 html[data-theme="sepia"] .side-card,html[data-theme="sepia"] .dl{background:#F6EEDA;border-color:#D3C29A}
 html[data-theme="sepia"] .prose p,html[data-theme="sepia"] .prose ul,html[data-theme="sepia"] .steps li{color:#3B3220}
 
-/* featured card: one article per text, fading in place, same height every time */
-.paper-rot{position:relative;min-height:396px}
-.paper-item{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
-.paper-item.on{opacity:1;transform:none;pointer-events:auto}
+/* featured card: one article per text. The box takes the height of the article on show,
+   so no state carries an empty band under the text. Without JS (or with reduced motion)
+   the visible card sits in normal flow and gives the box its height. */
+.paper-rot{position:relative}
+.paper-item{position:absolute;top:0;inset-inline:0;display:block;text-decoration:none;color:inherit;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.paper-item.on{position:relative;opacity:1;transform:none;pointer-events:auto}
+.paper-rot.ready{transition:height .4s cubic-bezier(.22,.61,.36,1)}
+.paper-rot.ready .paper-item.on{position:absolute}
 .paper-item.on:hover{transform:translateY(-2px)}
 .paper-item .clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .paper-item h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (prefers-reduced-motion: reduce){.paper-item{transition:none}}
+@media (prefers-reduced-motion: reduce){.paper-item,.paper-rot.ready{transition:none}}
 @media (max-width:680px){
-  .paper-rot{min-height:348px}
   .paper-item .clamp{-webkit-line-clamp:4}
 }

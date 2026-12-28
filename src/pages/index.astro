@@ -84,20 +84,29 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
   </section>
 
   <script>
-    const cards = Array.from(document.querySelectorAll('.paper-item'));
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (cards.length > 1 && !calm.matches) {
-      let i = 0;
-      let timer = 0;
-      const next = () => {
-        cards[i].classList.remove('on');
-        i = (i + 1) % cards.length;
-        cards[i].classList.add('on');
-      };
-      const start = () => { if (!timer) timer = window.setInterval(next, 6500); };
-      const stop = () => { window.clearInterval(timer); timer = 0; };
-      start();
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    const rot = document.querySelector('.paper-rot');
+    if (rot) {
+      const cards = Array.from(rot.querySelectorAll('.paper-item'));
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (cards.length > 1 && !calm.matches) {
+        let i = Math.max(0, cards.findIndex((c) => c.classList.contains('on')));
+        const fit = () => { rot.style.height = cards[i].offsetHeight + 'px'; };
+        fit();
+        rot.classList.add('ready');
+        const next = () => {
+          cards[i].classList.remove('on');
+          i = (i + 1) % cards.length;
+          rot.style.height = cards[i].offsetHeight + 'px';
+          cards[i].classList.add('on');
+        };
+        let timer = 0;
+        const start = () => { if (!timer) timer = window.setInterval(next, 6500); };
+        const stop = () => { window.clearInterval(timer); timer = 0; };
+        start();
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+        window.addEventListener('resize', fit);
+        if (document.fonts) document.fonts.ready.then(fit);
+      }
     }
   </script>
 </Base>
