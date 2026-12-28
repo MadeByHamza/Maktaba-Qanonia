@@ -29,7 +29,7 @@
   --ink:#14241E; --ink2:#5B665F; --hair:#DDE2DA; --paper:#F7F3EA; --mark:#F3E3B4;
   /* appearance tokens: every surface and every text colour comes from these, so a new
      palette only has to restate them and nothing in the pages can be left behind */
-  --fg:var(--ink); --fg-soft:#33413A; --fg-mute:#6C7A72; --fg-faint:#9AA69E;
+  --fg:var(--ink); --fg-soft:#33413A; --fg-mute:#5B665F; --fg-faint:#9AA69E;
   --card:var(--paper); --chip:#FFFFFF; --line:var(--hair);
   --line-warm:rgba(201,164,92,.42); --line-warm-soft:rgba(201,164,92,.28);
   --link:var(--emerald); --sel:rgba(15,74,56,.09); --badge-ink:#6B5217;
