@@ -69,34 +69,49 @@ const nav = [
   </footer>
 
   <script>
-    // Appearance: three palettes, remembered across pages.
+    // One place for appearance and the phone menu. Everything here is delegated or
+    // re-bound on astro:page-load, because the router swaps the body and takes the
+    // old nodes (and their listeners) with it.
     const KEY = 'maktaba-theme';
     const apply = (t) => {
       document.documentElement.dataset.theme = t;
       document.querySelectorAll('[data-theme-btn]').forEach((b) => b.classList.toggle('on', b.dataset.themeBtn === t));
     };
+    const setDrawer = (open) => {
+      const d = document.getElementById('drawer');
+      const b = document.getElementById('menu-btn');
+      if (!d || !b) return;
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('no-scroll', open);
+    };
+    const sync = () => {
+      apply(localStorage.getItem(KEY) || 'light');
+      setDrawer(false);
+    };
+
     apply(localStorage.getItem(KEY) || 'light');
-    document.querySelectorAll('[data-theme-btn]').forEach((b) => {
-      b.addEventListener('click', () => {
-        localStorage.setItem(KEY, b.dataset.themeBtn);
-        apply(b.dataset.themeBtn);
-      });
+    document.addEventListener('astro:page-load', sync);
+
+    document.addEventListener('click', (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (!el) return;
+      if (el.closest('#menu-btn')) {
+        const d = document.getElementById('drawer');
+        setDrawer(!d.classList.contains('open'));
+        return;
+      }
+      const theme = el.closest('[data-theme-btn]');
+      if (theme) {
+        localStorage.setItem(KEY, theme.dataset.themeBtn);
+        apply(theme.dataset.themeBtn);
+      }
+      if (el.closest('[data-close]') || el.closest('.drawer-links a') || el.id === 'drawer') setDrawer(false);
     });
 
-    // Phone menu: opens a drawer, closes on Escape, on the backdrop and on any link.
-    const drawer = document.getElementById('drawer');
-    const trigger = document.getElementById('menu-btn');
-    if (drawer && trigger) {
-      const set = (open) => {
-        drawer.classList.toggle('open', open);
-        trigger.setAttribute('aria-expanded', String(open));
-        document.documentElement.classList.toggle('no-scroll', open);
-      };
-      trigger.addEventListener('click', () => set(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('[data-close], a').forEach((el) => el.addEventListener('click', () => set(false)));
-      drawer.addEventListener('click', (e) => { if (e.target === drawer) set(false); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setDrawer(false);
+    });
   </script>
 </body>
 </html>
