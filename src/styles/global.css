@@ -186,7 +186,12 @@ mark{background:var(--mark);color:#4A3A0E;padding:0 2px;border-radius:3px}
 
 @media (max-width:680px){
   .wrap{padding-inline:18px}
-  .site-header .wrap{height:60px;gap:12px}
+  /* phone: the mark and the name sit dead centre, the menu trigger takes the
+     start edge on its own, and the header button steps aside so nothing crowds
+     the wordmark. Desktop keeps the full row. */
+  .site-header .wrap{height:60px;gap:12px;position:relative}
+  .brand{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;z-index:1}
+  .header-cta{display:none}
   .brand b{font-size:19px}
   .brand img{height:23px}
   .links{display:none}
