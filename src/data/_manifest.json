@@ -1,9 +1,9 @@
 {
   "repo": "MadeByHamza/Maktaba-Qanounia",
   "branch": "texts/batch-1",
-  "commit": "b5922f24811fa3d601f8c8b9b662739718e5ef0a",
-  "committedAt": "2026-12-28T19:53:13Z",
-  "fetchedAt": "2026-12-28T22:44:43.080Z",
+  "commit": "ddca790f2d3ba3c8cae0924d9cfb0abc37c5476f",
+  "committedAt": "2026-12-28T23:02:55Z",
+  "fetchedAt": "2026-12-28T23:12:21.224Z",
   "order": [
     "constitution",
     "procedure_civile",
