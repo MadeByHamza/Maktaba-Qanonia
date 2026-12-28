@@ -63,8 +63,13 @@ const nav = [
   <slot />
   <footer class="site">
     <div class="wrap">
-      <span>المكتبة القانونية</span>
-      <span>© 2026</span>
+      <nav class="foot-links">
+        {nav.map((n) => <a href={n.h} class={active === n.k ? 'on' : ''}>{n.t}</a>)}
+      </nav>
+      <div class="foot-id">
+        <span>المكتبة القانونية</span>
+        <span>© 2026</span>
+      </div>
     </div>
   </footer>
 
