@@ -29,34 +29,32 @@ export type Doc = {
 };
 
 // Order and short labels are the app's own (lib/library.dart: kDocOrder, kDocLabels).
-export const ORDER = [
-  'constitution', 'procedure_civile', 'criminal', 'labour', 'family', 'obligations',
-  'immatriculation', 'arbitration', 'cybersecurity', 'eco_assessment', 'motivation',
-  'droits_reels', 'judicial_commissioners', 'consumer', 'press', 'commerce', 'procedure_penale',
-];
+// The build fetches them from the app repo before rendering (scripts/sync-app-data.mjs),
+// so they are read here, never copied by hand.
+const DATA = path.join(process.cwd(), 'src/data');
 
-const LABELS: Record<string, string> = {
-  constitution: 'الدستور',
-  procedure_civile: 'المسطرة المدنية',
-  criminal: 'القانون الجنائي',
-  labour: 'مدونة الشغل',
-  family: 'مدونة الأسرة',
-  obligations: 'الالتزامات والعقود',
-  immatriculation: 'التحفيظ العقاري',
-  arbitration: 'التحكيم والوساطة',
-  cybersecurity: 'الأمن السيبراني',
-  eco_assessment: 'التقييم البيئي',
-  motivation: 'تعليل القرارات',
-  droits_reels: 'الحقوق العينية',
-  judicial_commissioners: 'المفوضون القضائيون',
-  consumer: 'حماية المستهلك',
-  press: 'الصحافة والنشر',
-  commerce: 'مدونة التجارة',
-  procedure_penale: 'المسطرة الجنائية',
+type Manifest = {
+  repo: string;
+  branch: string;
+  commit: string;
+  committedAt: string | null;
+  fetchedAt: string;
+  order: string[];
+  labels: Record<string, string>;
+  counts: Record<string, number>;
+  totals: { texts: number; articles: number };
 };
 
+export const MANIFEST: Manifest = JSON.parse(
+  fs.readFileSync(path.join(DATA, '_manifest.json'), 'utf8'),
+);
+
+export const ORDER = MANIFEST.order;
+const LABELS = MANIFEST.labels;
+
 // Book-spine tiles: the app's colours and letters (lib/screens/home_screen.dart, lib/theme.dart).
-// The last three have no tile in the app yet; these come from the same family.
+// Six texts have no tile in the app yet; these reuse the same family so a tile is never invented
+// outside it.
 export const SPINE: Record<string, { color: string; letter: string }> = {
   constitution: { color: '#0F4A38', letter: 'د' },
   family: { color: '#6E2B2B', letter: 'أ' },
@@ -75,9 +73,18 @@ export const SPINE: Record<string, { color: string; letter: string }> = {
   commerce: { color: '#3E2E4F', letter: 'ت' },
   procedure_penale: { color: '#2C2A27', letter: 'م' },
   droits_reels: { color: '#2F4A46', letter: 'ح' },
+  data_protection: { color: '#1F3D5C', letter: 'ح' },
+  societes: { color: '#3E2E4F', letter: 'ش' },
+  organisation_judiciaire: { color: '#4A3B2A', letter: 'ت' },
 };
 
-const DATA = path.join(process.cwd(), 'src/data');
+const withoutTile = ORDER.filter((id) => !SPINE[id]);
+if (withoutTile.length) {
+  throw new Error(
+    `The app carries texts this site has no spine tile for: ${withoutTile.join(', ')}. ` +
+      'Add them to SPINE in src/lib/library.ts; the build stops rather than invent one.',
+  );
+}
 
 export function loadDoc(id: string): Doc {
   const raw = JSON.parse(fs.readFileSync(path.join(DATA, `${id}.json`), 'utf8'));
