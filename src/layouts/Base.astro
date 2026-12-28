@@ -26,14 +26,14 @@ const nav = [
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="" /><b>المكتبة القانونية</b></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
       <nav class="links">
         {nav.map((n) => <a href={n.h} class={active === n.k ? 'on' : ''}>{n.t}</a>)}
       </nav>
       <div class="header-cta">
         <a class="btn btn-gold btn-sm" href={`${base}/library`}>تصفح النصوص</a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
   </header>
@@ -41,10 +41,10 @@ const nav = [
   <div class="drawer" id="drawer">
     <div class="drawer-panel" role="dialog" aria-label="القائمة">
       <div class="drawer-head">
-        <span>القائمة</span>
         <button class="drawer-x" type="button" data-close aria-label="إغلاق">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
+        <span>القائمة</span>
       </div>
       <nav class="drawer-links">
         {nav.map((n) => <a href={n.h} class={active === n.k ? 'on' : ''}>{n.t}</a>)}
