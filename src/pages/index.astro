@@ -20,9 +20,8 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
-        <span class="eyebrow rise" style="--i:0"><Fragment set:html={star} /> المكتبة القانونية · نسخة الويب</span>
+        <span class="eyebrow rise" style="--i:0"><Fragment set:html={star} /> المكتبة القانونية</span>
         <h1 class="hero-title rise" style="--i:1">القانون المغربي<br />في مكان واحد</h1>
-        <p class="lede rise" style="--i:2">نصوص قانونية رسمية، من الدستور إلى المدونات والمساطر، في قارئ واحد: افتح النص، تنقّل في أبوابه، وابحث في كل المواد. بلا حساب، وبلا إعلانات.</p>
         <div class="hero-actions rise" style="--i:3">
           <a class="btn btn-gold" href={`${base}/library`}>تصفح النصوص</a>
           <a class="btn btn-ghost" href={`${base}/download`}>تحميل التطبيق</a>
@@ -30,8 +29,6 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
         <div class="facts rise" style="--i:4">
           <span><i class="dot"></i><span dir="ltr">{docs.length}</span> نصاً رسمياً</span>
           <span><i class="dot"></i><span dir="ltr">{NUM(articles)}</span> مادة</span>
-          <span><i class="dot"></i>يعمل دون اتصال</span>
-          <span><i class="dot"></i>لا يُجمع شيء عنك</span>
         </div>
       </div>
       <div class="paper-rot rise" style="--i:2">
