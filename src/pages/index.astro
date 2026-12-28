@@ -81,37 +81,39 @@ const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentCo
   </section>
 
   <script>
-    // The featured card. It is torn down before every swap and rebuilt on every
-    // page load, so returning to the home page never stacks a second timer.
-    let timer = 0;
-    let fit = null;
+    // The featured card. Its timer lives on window so a second run of this module can
+    // never leave two rotations going, and it is cleared before every swap.
+    const R = (window.__maktabaRot ||= { timer: 0, fit: null });
     const stop = () => {
-      if (timer) window.clearInterval(timer);
-      timer = 0;
+      if (R.timer) window.clearInterval(R.timer);
+      R.timer = 0;
     };
     const start = () => {
       stop();
-      fit = null;
+      R.fit = null;
       const rot = document.querySelector('.paper-rot');
       if (!rot) return;
       const cards = Array.from(rot.querySelectorAll('.paper-item'));
       if (cards.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       let i = Math.max(0, cards.findIndex((c) => c.classList.contains('on')));
-      fit = () => { rot.style.height = cards[i].offsetHeight + 'px'; };
-      fit();
+      R.fit = () => { rot.style.height = cards[i].offsetHeight + 'px'; };
+      R.fit();
       rot.classList.add('ready');
-      timer = window.setInterval(() => {
+      R.timer = window.setInterval(() => {
         cards[i].classList.remove('on');
         i = (i + 1) % cards.length;
         rot.style.height = cards[i].offsetHeight + 'px';
         cards[i].classList.add('on');
       }, 6500);
     };
-    document.addEventListener('astro:page-load', start);
-    document.addEventListener('astro:before-swap', stop);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-    window.addEventListener('resize', () => { if (fit) fit(); });
-    if (document.fonts) document.fonts.ready.then(() => { if (fit) fit(); });
+    if (!window.__maktabaRotBound) {
+      window.__maktabaRotBound = true;
+      document.addEventListener('astro:page-load', start);
+      document.addEventListener('astro:before-swap', stop);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      window.addEventListener('resize', () => { if (R.fit) R.fit(); });
+      if (document.fonts) document.fonts.ready.then(() => { if (R.fit) R.fit(); });
+    }
     start();
   </script>
 </Base>
