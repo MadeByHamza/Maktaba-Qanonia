@@ -207,3 +207,34 @@ mark{background:var(--mark);color:#4A3A0E;padding:0 2px;border-radius:3px}
   .seg button{padding:4px 10px;font-size:11.5px}
   footer.site .wrap{flex-direction:column;align-items:flex-start;gap:8px}
 }
+
+/* appearances: the app's three - light (default), sepia, dark */
+html[data-theme="dark"]{--ground:#06140F;--surface:#10271F;--ink:#EDE8DC;--ink2:#A7B6AE;--hair:#2A4034;--paper:#10271F;--gold-ink:#E3C582;--mark:#6B5A2A}
+html[data-theme="dark"] body{background:#06140F;color:#EDE8DC}
+html[data-theme="dark"] .site-header{background:rgba(6,20,15,.92);border-color:#2A4034}
+html[data-theme="dark"] .brand b{color:#E3C582}
+html[data-theme="dark"] .links a{color:#B9C7BF}
+html[data-theme="dark"] .article-card{background:#10271F;border-color:#33503F;box-shadow:none}
+html[data-theme="dark"] .article-card::before{border-color:#2F4A3B}
+html[data-theme="dark"] .article-card h2{color:#F7F3EA}
+html[data-theme="dark"] .art-text{color:#EDE8DC}
+html[data-theme="dark"] .art-badge{color:#E3C582}
+html[data-theme="dark"] .crumbs{color:#A7B6AE}
+html[data-theme="dark"] .tree .item{color:#B9C7BF}
+html[data-theme="dark"] .tree .l1{color:#EDE8DC}
+html[data-theme="dark"] .tree .onpath{color:#E3C582}
+html[data-theme="dark"] .tree .on{background:rgba(201,164,92,.12);color:#E3C582}
+html[data-theme="dark"] aside.tree{border-color:#2A4034}
+html[data-theme="dark"] .seg{background:#10271F;border-color:#33503F}
+html[data-theme="dark"] .seg button{color:#A7B6AE}
+html[data-theme="dark"] .seg button.on{background:#0F4A38;color:#E3C582}
+html[data-theme="dark"] .mobile-tree{background:#10271F;border-color:#33503F;color:#B9C7BF}
+html[data-theme="dark"] .pager a{background:#10271F;border-color:#33503F;color:#E3C582}
+html[data-theme="dark"] footer.site{border-color:#2A4034;color:#A7B6AE}
+html[data-theme="dark"] .art-block+.art-block{border-color:#2F4A3B}
+html[data-theme="sepia"]{--ground:#E9DAB8;--surface:#F6EEDA;--ink:#2B2416;--ink2:#6B5B3A;--hair:#D3C29A;--paper:#F6EEDA;--gold-ink:#7A5A17;--mark:#E7CE8E}
+html[data-theme="sepia"] body{background:#E9DAB8;color:#2B2416}
+html[data-theme="sepia"] .site-header{background:rgba(233,218,184,.94);border-color:#D3C29A}
+html[data-theme="sepia"] .article-card{background:#F6EEDA;border-color:#C9B78D}
+html[data-theme="sepia"] .article-card h2{color:#2B2416}
+html[data-theme="sepia"] .art-text{color:#2B2416}
