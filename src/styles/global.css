@@ -36,7 +36,11 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--ground);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--ground);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+/* the page fills the viewport so a short page keeps the footer at the bottom
+   instead of floating it in the middle; a long page pushes it below the content */
+.page{flex:1 0 auto;display:flex;flex-direction:column}
+.page>main{flex:1 0 auto}
 a{color:inherit}
 .k{width:14px;height:14px;display:inline-block;flex:none;vertical-align:-2px}
 .st{width:15px;height:15px;display:inline-block;flex:none}
