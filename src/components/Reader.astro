@@ -71,20 +71,4 @@ const visible = chapters.filter((c) => c.path.length <= path.length && inPath(c)
   </div>
 </main>
 
-<script>
-  // Appearance switch: three palettes, remembered, no framework.
-  const KEY = 'maktaba-theme';
-  const apply = (t: string) => {
-    document.documentElement.dataset.theme = t;
-    document.querySelectorAll<HTMLElement>('[data-theme-btn]').forEach((b) =>
-      b.classList.toggle('on', b.dataset.themeBtn === t));
-  };
-  apply(localStorage.getItem(KEY) || 'light');
-  document.querySelectorAll<HTMLElement>('[data-theme-btn]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const t = b.dataset.themeBtn!;
-      localStorage.setItem(KEY, t);
-      apply(t);
-    });
-  });
-</script>
+
