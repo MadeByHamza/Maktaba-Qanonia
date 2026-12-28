@@ -69,9 +69,9 @@ const nav = [
   </footer>
 
   <script>
-    // One place for appearance and the phone menu. Everything here is delegated or
-    // re-bound on astro:page-load, because the router swaps the body and takes the
-    // old nodes (and their listeners) with it.
+    // Appearance and the phone menu. The router can run this module again after a
+    // navigation, so the listeners are bound once on window and every page load only
+    // re-syncs state. Delegated clicks mean the new nodes need no binding of their own.
     const KEY = 'maktaba-theme';
     const apply = (t) => {
       document.documentElement.dataset.theme = t;
@@ -91,27 +91,31 @@ const nav = [
     };
 
     apply(localStorage.getItem(KEY) || 'light');
-    document.addEventListener('astro:page-load', sync);
 
-    document.addEventListener('click', (e) => {
-      const el = e.target instanceof Element ? e.target : null;
-      if (!el) return;
-      if (el.closest('#menu-btn')) {
-        const d = document.getElementById('drawer');
-        setDrawer(!d.classList.contains('open'));
-        return;
-      }
-      const theme = el.closest('[data-theme-btn]');
-      if (theme) {
-        localStorage.setItem(KEY, theme.dataset.themeBtn);
-        apply(theme.dataset.themeBtn);
-      }
-      if (el.closest('[data-close]') || el.closest('.drawer-links a') || el.id === 'drawer') setDrawer(false);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setDrawer(false);
-    });
+    if (!window.__maktabaUI) {
+      window.__maktabaUI = true;
+      document.addEventListener('astro:page-load', sync);
+      document.addEventListener('click', (e) => {
+        const el = e.target instanceof Element ? e.target : null;
+        if (!el) return;
+        if (el.closest('#menu-btn')) {
+          const d = document.getElementById('drawer');
+          setDrawer(!d.classList.contains('open'));
+          return;
+        }
+        const theme = el.closest('[data-theme-btn]');
+        if (theme) {
+          localStorage.setItem(KEY, theme.dataset.themeBtn);
+          apply(theme.dataset.themeBtn);
+        }
+        if (el.closest('[data-close]') || el.closest('.drawer-links a') || el.id === 'drawer') setDrawer(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setDrawer(false);
+      });
+    } else {
+      sync();
+    }
   </script>
 </body>
 </html>
