@@ -53,7 +53,7 @@ const visible = chapters.filter((c) => c.path.length <= path.length && inPath(c)
         </div>
         <h2 data-pagefind-ignore>{current.title}</h2>
         {current.articles.length === 0 && (
-          <p class="art-text" style="font-size:17px;color:#5B665F" data-pagefind-ignore>هذا الباب لا يحوي مواد مباشرة. اختر أحد أقسامه من الفهرس.</p>
+          <p class="art-empty" data-pagefind-ignore>هذا الباب لا يحوي مواد مباشرة. اختر أحد أقسامه من الفهرس.</p>
         )}
         {current.articles.map((a) => (
           <div class="art-block" id={`m-${a.number}`} data-pagefind-body data-pagefind-meta={`ref:${doc.label} · ${doc.term} ${a.number}`}>
