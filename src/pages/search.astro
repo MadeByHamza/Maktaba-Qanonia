@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchBox from '../components/SearchBox';
+---
+<Base title="البحث — المكتبة القانونية" active="search">
+  <main class="wrap">
+    <div class="page-head">
+      <h1>البحث</h1>
+      <p>في كل النصوص، بكلمة أو برقم المادة.</p>
+    </div>
+    <SearchBox client:load />
+  </main>
+</Base>

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { stats, SPINE, NUM } from '../lib/library';
+import { APK_URL, APK_VERSION } from '../config';
+
+const { docs, articles } = stats();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const constitution = docs.find((d) => d.id === 'constitution')!;
+const first = constitution.articles[0];
+const card = first.text.split('تستند الأمة')[0].trim();
+const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></svg>`;
+---
+<Base title="المكتبة القانونية — القانون المغربي في مكان واحد">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow rise" style="--i:0"><Fragment set:html={star} /> المكتبة القانونية · نسخة الويب</span>
+        <h1 class="hero-title rise" style="--i:1">القانون المغربي<br />في مكان واحد</h1>
+        <p class="lede rise" style="--i:2">نصوص قانونية رسمية، من الدستور إلى المدونات والمساطر، في قارئ واحد: افتح النص، تنقّل في أبوابه، وابحث في كل المواد. بلا حساب، وبلا إعلانات.</p>
+        <div class="hero-actions rise" style="--i:3">
+          <a class="btn btn-gold" href={`${base}/library`}>تصفح النصوص</a>
+          <a class="btn btn-ghost" href="#download">تحميل التطبيق</a>
+        </div>
+        <div class="facts rise" style="--i:4">
+          <span><i class="dot"></i><span dir="ltr">{docs.length}</span> نصاً رسمياً</span>
+          <span><i class="dot"></i><span dir="ltr">{NUM(articles)}</span> مادة</span>
+          <span><i class="dot"></i>يعمل دون اتصال</span>
+          <span><i class="dot"></i>لا يُجمع شيء عنك</span>
+        </div>
+      </div>
+      <div class="paper-card rise" style="--i:2">
+        <div class="paper-head"><span>الدستور · الفصل <span dir="ltr">{first.number}</span></span><Fragment set:html={star} /></div>
+        <h3>{first.chapter_path[0]}</h3>
+        <p>{card}</p>
+        <div class="paper-foot"><Fragment set:html={star} /> <span>من نص الدستور كما هو في التطبيق، بلا تعديل</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="sec">النصوص في المكتبة</h2>
+          <p class="sec-sub">نصوص رسمية كاملة، لا ملخصات ولا مقتطفات.</p>
+        </div>
+        <a class="link-more" href={`${base}/library`}>كل النصوص ({docs.length})</a>
+      </div>
+      <div class="text-grid">
+        {docs.slice(0, 8).map((d) => (
+          <a class="text-chip" href={`${base}/${d.id}`}>
+            <span class="lbl">{d.label}</span>
+            <span class="meta">{d.articles.length} مادة · {d.chapters.length} باباً</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" style="padding-top:0">
+    <div class="wrap">
+      <div class="dl">
+        <div class="txt">
+          <h3>التطبيق على أندرويد <span class="badge">نسخة تجريبية <span dir="ltr">{APK_VERSION}</span></span></h3>
+          <p>نفس النصوص في تطبيق يعمل دون اتصال. ملف APK يُنصَّب يدوياً خارج Google Play، للهواتف <span dir="ltr">arm64</span>. النسخة التجريبية قد تتغير أو تتوقف.</p>
+        </div>
+        <a class="btn btn-outline" href={APK_URL} download>تحميل APK</a>
+      </div>
+    </div>
+  </section>
+</Base>
