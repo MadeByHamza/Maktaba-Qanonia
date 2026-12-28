@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Reader from '../../components/Reader.astro';
+import { loadDoc, flattenChapters } from '../../lib/library';
+
+export function getStaticPaths() {
+  return ['constitution','procedure_civile','criminal','labour','family','obligations',
+    'immatriculation','arbitration','cybersecurity','eco_assessment','motivation',
+    'droits_reels','judicial_commissioners','consumer','press','commerce','procedure_penale']
+    .map((id) => ({ params: { doc: id } }));
+}
+
+const { doc: id } = Astro.params as { doc: string };
+const doc = loadDoc(id);
+const chapters = flattenChapters(doc);
+const current = chapters[0];
+const next = chapters[1];
+---
+<Base title={`${doc.label} — المكتبة القانونية`} active="library">
+  <Reader doc={doc} chapters={chapters} current={current} next={next} />
+</Base>

@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props { title: string; active?: string }
+const { title, active } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  { t: 'المكتبة', h: `${base}/library`, k: 'library' },
+  { t: 'البحث', h: `${base}/search`, k: 'search' },
+  { t: 'التحميل', h: `${base}/#download`, k: 'dl' },
+  { t: 'عن التطبيق', h: `${base}/#about`, k: 'about' },
+];
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href={`${base}/logo.svg`} />
+  <ClientRouter />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="" /><b>المكتبة القانونية</b></a>
+      <nav class="links">
+        {nav.map((n) => <a href={n.h} class={active === n.k ? 'on' : ''}>{n.t}</a>)}
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-gold btn-sm" href={`${base}/library`}>تصفح النصوص</a>
+      </div>
+    </div>
+  </header>
+  <slot />
+  <footer class="site">
+    <div class="wrap">
+      <span>لا حساب، لا إعلانات، ولا تحليلات: النصوص تعمل على جهازك، ولا يُجمع عنك شيء.</span>
+      <span>© 2026 المكتبة القانونية</span>
+    </div>
+  </footer>
+</body>
+</html>

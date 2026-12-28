@@ -1,0 +1,90 @@
+---
+import type { Doc, FlatChapter } from '../lib/library';
+import { SPINE } from '../lib/library';
+
+interface Props {
+  doc: Doc;
+  chapters: FlatChapter[];
+  current: FlatChapter;
+  prev?: FlatChapter;
+  next?: FlatChapter;
+}
+const { doc, chapters, current, prev, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></svg>`;
+
+// the tree: top-level groups, opened only along the current path
+const path = current.path;
+const inPath = (c: FlatChapter) => c.path.every((t, i) => path[i] === t);
+const visible = chapters.filter((c) => c.path.length <= path.length && inPath(c) || c.path.length === 1);
+---
+<main class="wrap">
+  <div class="reader-top">
+    <span class="tile tile-sm" style={`background:${SPINE[doc.id].color}`}>{SPINE[doc.id].letter}</span>
+    <span class="t">{doc.label}</span>
+    <span class="spacer"></span>
+    <div class="seg">
+      <button type="button" data-theme-btn="light" class="on">نهاري</button>
+      <button type="button" data-theme-btn="sepia">ورقي</button>
+      <button type="button" data-theme-btn="dark">ليلي</button>
+    </div>
+  </div>
+
+  <div class="mobile-tree">
+    <Fragment set:html={star} /><span>{current.title}</span>
+    <a class="b" href={`${base}/${doc.id}`}>الفهرس</a>
+  </div>
+
+  <div class="reader">
+    <aside class="tree">
+      <h4>فهرس النص</h4>
+      {visible.map((c) => (
+        <a class={`item l${c.depth} ${c.slug === current.slug ? 'on' : inPath(c) ? 'onpath' : ''}`} href={`${base}/${doc.id}/${c.slug}`}>
+          <span class="grp">{c.title}</span>
+        </a>
+      ))}
+    </aside>
+
+    <div class="article-col">
+      <article class="article-card" data-pagefind-body data-pagefind-filter={`text:${doc.label}`}>
+        <div class="crumbs">
+          <span>{doc.label}</span>
+          {current.path.map((p) => (<><span class="sep">›</span><span>{p}</span></>))}
+        </div>
+        <h2>{current.title}</h2>
+        {current.articles.length === 0 && (
+          <p class="art-text" style="font-size:17px;color:#5B665F">هذا الباب لا يحوي مواد مباشرة. اختر أحد أقسامه من الفهرس.</p>
+        )}
+        {current.articles.map((a) => (
+          <div class="art-block" id={`m-${a.number}`} data-pagefind-meta={`ref:${doc.term} ${a.number}`}>
+            <div class="art-badge"><Fragment set:html={star} /> {doc.term} <b dir="ltr">{a.number}</b></div>
+            <p class="art-text">{a.text}</p>
+            {a.amendment_note && <p class="art-note">{a.amendment_note}</p>}
+          </div>
+        ))}
+      </article>
+      <div class="pager">
+        {prev ? <a href={`${base}/${doc.id}/${prev.slug}`}>الفصل السابق</a> : <span />}
+        {next ? <a href={`${base}/${doc.id}/${next.slug}`}>الفصل التالي</a> : <span />}
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Appearance switch: three palettes, remembered, no framework.
+  const KEY = 'maktaba-theme';
+  const apply = (t: string) => {
+    document.documentElement.dataset.theme = t;
+    document.querySelectorAll<HTMLElement>('[data-theme-btn]').forEach((b) =>
+      b.classList.toggle('on', b.dataset.themeBtn === t));
+  };
+  apply(localStorage.getItem(KEY) || 'light');
+  document.querySelectorAll<HTMLElement>('[data-theme-btn]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const t = b.dataset.themeBtn!;
+      localStorage.setItem(KEY, t);
+      apply(t);
+    });
+  });
+</script>

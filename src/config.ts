@@ -1,0 +1,5 @@
+// The one place the download link lives. Change these two lines and nothing else.
+export const APK_URL =
+  '/maktaba/dostor-2.0.1_4-2301a30-arm64-v8a.apk';
+export const APK_FILE = 'dostor-2.0.1_4-2301a30-arm64-v8a.apk';
+export const APK_VERSION = '2.0.1 (4)';
