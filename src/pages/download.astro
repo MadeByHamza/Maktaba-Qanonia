@@ -3,9 +3,11 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
-import { APK_URL, APK_FILE, APK_VERSION } from '../config';
+import { APK_URL, APK_FILE, APK_VERSION, APK_BUILD } from '../config';
+import { stats, NUM } from '../lib/library';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { docs } = stats();
 
 // Read the shipped file itself, so the numbers on the page can never drift from it.
 const apk = fs.readFileSync(path.join(process.cwd(), 'public', APK_FILE));
@@ -25,7 +27,7 @@ const bytesFmt = bytes.toLocaleString('en-US');
       <div class="dl-hero-txt">
         <span class="badge badge-warn">نسخة تجريبية <span dir="ltr">{APK_VERSION}</span></span>
         <h2>تطبيق المكتبة القانونية</h2>
-        <p>نفس النصوص السبعة عشر، كاملة، تعمل على الهاتف دون اتصال بعد تحميل واحد.</p>
+        <p>النصوص كلها، كاملة، تعمل على الهاتف دون اتصال بعد تحميل واحد.</p>
         <a class="btn btn-gold" href={APK_URL} download>تحميل الملف · <span dir="ltr">{mib}</span> م.ب</a>
         <div class="file-name" dir="ltr">{APK_FILE}</div>
       </div>
@@ -51,16 +53,16 @@ const bytesFmt = bytes.toLocaleString('en-US');
           <tr><th>اسم الملف</th><td><span dir="ltr">{APK_FILE}</span></td></tr>
           <tr><th>الحجم</th><td><span dir="ltr">{mib}</span> ميغابايت · <span dir="ltr">{bytesFmt}</span> بايت</td></tr>
           <tr><th>الإصدار</th><td><span dir="ltr">{APK_VERSION}</span></td></tr>
-          <tr><th>البناء</th><td><span dir="ltr">4011</span></td></tr>
+          <tr><th>البناء</th><td><span dir="ltr">{APK_BUILD}</span></td></tr>
           <tr><th>المعمارية</th><td><span dir="ltr">arm64-v8a</span> — هواتف 64-بت</td></tr>
           <tr><th>أندرويد</th><td>7.0 أو أحدث</td></tr>
           <tr><th>بصمة الملف (SHA-256)</th><td class="hash">{sha}</td></tr>
         </tbody>
       </table>
       <p class="spec-note">
-        هذه النسخة لهواتف 64-بت فقط، ولا يوجد حالياً ملف لهواتف 32-بت. البناء في اسم الملف
-        (<span dir="ltr">_4</span>) هو رقم إصدار التطبيق؛ رقم البناء الكامل <span dir="ltr">4011</span>
-        يضيف رمز المعمارية.
+        هذا الملف لهواتف 64-بت (<span dir="ltr">arm64-v8a</span>)، وهو ما يحمله معظم الهواتف الحديثة؛
+        على هاتف 32-بت لن يُثبَّت. الإصدار <span dir="ltr">2.0.1</span> ورقم البناء الكامل
+        <span dir="ltr">{APK_BUILD}</span>، ويحمل التطبيق <span dir="ltr">{NUM(docs.length)}</span> نصاً.
       </p>
     </section>
 

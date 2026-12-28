@@ -72,8 +72,8 @@ export const SPINE: Record<string, { color: string; letter: string }> = {
   press: { color: '#2F4A46', letter: 'ص' },
   commerce: { color: '#3E2E4F', letter: 'ت' },
   procedure_penale: { color: '#2C2A27', letter: 'م' },
-  droits_reels: { color: '#2F4A46', letter: 'ح' },
-  data_protection: { color: '#1F3D5C', letter: 'ح' },
+  droits_reels: { color: '#2F4A46', letter: 'ع' },
+  data_protection: { color: '#1F3D5C', letter: 'م' },
   societes: { color: '#3E2E4F', letter: 'ش' },
   organisation_judiciaire: { color: '#4A3B2A', letter: 'ت' },
 };
