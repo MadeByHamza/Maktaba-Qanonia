@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { stats, SPINE, NUM } from '../lib/library';
+const { docs, articles } = stats();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const star = `<svg class="k" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></svg>`;
+---
+<Base title="عن التطبيق — المكتبة القانونية" active="about">
+  <main class="wrap">
+    <div class="page-head">
+      <h1>عن التطبيق</h1>
+      <p>ما هو، ولمن، وماذا لا يفعله.</p>
+    </div>
+
+    <div class="about-grid">
+      <section class="prose">
+        <h2>ما هذا</h2>
+        <p>
+          المكتبة القانونية قارئ للنصوص القانونية المغربية: <b><span dir="ltr">{docs.length}</span> نصاً رسمياً</b>،
+          من الدستور إلى المدونات والمساطر، معروضة كما نُشرت، بلا تلخيص ولا تعديل.
+          النص نفسه متاح هنا على الويب، وفي تطبيق أندرويد يعمل دون اتصال بعد تحميله مرة واحدة.
+        </p>
+        <p>
+          لا ملخصات ولا مقتطفات: العمل بالقانون يبدأ من صياغة المادة نفسها، والملخص يُخفي
+          ما يُحتاج إليه عند المراجعة أو الاقتباس.
+        </p>
+
+        <h2>لمن</h2>
+        <ul>
+          <li>طلبة الحقوق والأساتذة: نص المادة كاملاً، بترقيمه وعنوان بابه.</li>
+          <li>المحامون والقضاة والمفوضون القضائيون: تحقق سريع من مادة أو من رقم.</li>
+          <li>الصحافيون والباحثون: اقتباس دقيق مع مرجعه.</li>
+          <li>وكل من يحتاج أن يقرأ نصاً قبل أن يوقّع أو يراجع أو يشتكي.</li>
+        </ul>
+
+        <h2>ما لا يفعله</h2>
+        <ul>
+          <li><b>لا حساب ولا تسجيل:</b> لا بريد، لا كلمة سر، لا ملف شخصي.</li>
+          <li><b>لا إعلانات ولا تحليلات ولا تتبع:</b> لا شيء يُرسل إلى أي جهة.</li>
+          <li><b>لا يجمع شيئاً عنك:</b> لا سجل قراءة ولا إحصاءات ولا معرّف جهاز.</li>
+          <li>
+            <b>لا يعدّل النصوص ولا يفسرها:</b> لا شرح ولا فتوى ولا استشارة قانونية.
+            المرجع عند أي خلاف يبقى النص المنشور في الجريدة الرسمية.
+          </li>
+          <li><b>لا يطلب صلاحية الاتصال بالإنترنت</b> في تطبيق أندرويد: النصوص كلها داخله.</li>
+        </ul>
+      </section>
+
+      <aside class="side-card">
+        <h3>باختصار</h3>
+        <dl>
+          <dt>النصوص</dt><dd><span dir="ltr">{NUM(docs.length)}</span></dd>
+          <dt>المواد</dt><dd><span dir="ltr">{NUM(articles)}</span></dd>
+          <dt>الحساب</dt><dd>غير مطلوب</dd>
+          <dt>الإعلانات</dt><dd>لا</dd>
+          <dt>الاتصال</dt><dd>غير لازم</dd>
+          <dt>الإصدار</dt><dd><span dir="ltr">2.0.1</span></dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="section" style="padding-top:34px">
+      <div class="section-head">
+        <div>
+          <h2 class="sec">النصوص التي يحملها</h2>
+          <p class="sec-sub"><span dir="ltr">{NUM(docs.length)}</span> نصاً · <span dir="ltr">{NUM(articles)}</span> مادة، كلها كاملة.</p>
+        </div>
+        <a class="link-more" href={`${base}/library`}>افتح المكتبة</a>
+      </div>
+      <div class="text-grid">
+        {docs.map((d) => (
+          <a class="text-chip" href={`${base}/${d.id}`}>
+            <span class="lbl">{d.label}</span>
+            <span class="meta"><span dir="ltr">{NUM(d.articles.length)}</span> مادة</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="prose" style="padding-bottom:20px">
+      <h2>من أين تأتي النصوص</h2>
+      <p>
+        النصوص منقولة كما نُشرت من مصادرها الرسمية: بوابة وزارة العدل
+        (<span dir="ltr">adala.justice.gov.ma</span>)، ووثائق رئاسة النيابة العامة
+        «سلسلة نصوص قانونية»، والجريدة الرسمية. وحين تعذّر الوصول إلى الموقع الرسمي
+        استُخدمت نسخة أرشيفية من الملف نفسه.
+      </p>
+      <p>
+        لا يُعاد تحرير النص: تُحفظ صياغة المادة وترقيمها وعناوين الأبواب كما في المصدر.
+        وعند أي اختلاف، المرجع هو الجريدة الرسمية.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="dl">
+        <div class="txt">
+          <h3>على أندرويد <span class="badge">نسخة تجريبية <span dir="ltr">2.0.1</span></span></h3>
+          <p>نفس النصوص في تطبيق يعمل دون اتصال. التثبيت يدوي، خارج Google Play.</p>
+        </div>
+        <a class="btn btn-gold" href={`${base}/download`}>صفحة التحميل</a>
+      </div>
+    </section>
+  </main>
+</Base>

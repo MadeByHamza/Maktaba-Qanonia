@@ -1,0 +1,111 @@
+---
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { APK_URL, APK_FILE, APK_VERSION } from '../config';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Read the shipped file itself, so the numbers on the page can never drift from it.
+const apk = fs.readFileSync(path.join(process.cwd(), 'public', APK_FILE));
+const bytes = apk.byteLength;
+const mib = (bytes / 1048576).toFixed(1);
+const sha = crypto.createHash('sha256').update(apk).digest('hex');
+const bytesFmt = bytes.toLocaleString('en-US');
+---
+<Base title="التحميل — المكتبة القانونية" active="dl">
+  <main class="wrap">
+    <div class="page-head">
+      <h1>التحميل</h1>
+      <p>ملف APK للهواتف العاملة بأندرويد، يُثبَّت يدوياً بلا Google Play.</p>
+    </div>
+
+    <div class="dl-hero">
+      <div class="dl-hero-txt">
+        <span class="badge badge-warn">نسخة تجريبية <span dir="ltr">{APK_VERSION}</span></span>
+        <h2>تطبيق المكتبة القانونية</h2>
+        <p>نفس النصوص السبعة عشر، كاملة، تعمل على الهاتف دون اتصال بعد تحميل واحد.</p>
+        <a class="btn btn-gold" href={APK_URL} download>تحميل الملف · <span dir="ltr">{mib}</span> م.ب</a>
+        <div class="file-name" dir="ltr">{APK_FILE}</div>
+      </div>
+    </div>
+
+    <div class="warn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+      <div>
+        <b>هذه نسخة تجريبية.</b> البناء موجّه لمن يريد تجربة التطبيق قبل إصداره: قد يتغير أو يتوقف،
+        وقد تظهر فيه أخطاء. التطبيق ليس على Google Play، وتُثبَّت النسخة يدوياً من الملف أدناه.
+      </div>
+    </div>
+
+    <section class="section" style="padding-block:44px 10px">
+      <div class="section-head">
+        <div>
+          <h2 class="sec">الملف</h2>
+          <p class="sec-sub">ما تحمّله بالضبط، قبل أن تبدأ.</p>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>اسم الملف</th><td><span dir="ltr">{APK_FILE}</span></td></tr>
+          <tr><th>الحجم</th><td><span dir="ltr">{mib}</span> ميغابايت · <span dir="ltr">{bytesFmt}</span> بايت</td></tr>
+          <tr><th>الإصدار</th><td><span dir="ltr">{APK_VERSION}</span></td></tr>
+          <tr><th>البناء</th><td><span dir="ltr">4011</span></td></tr>
+          <tr><th>المعمارية</th><td><span dir="ltr">arm64-v8a</span> — هواتف 64-بت</td></tr>
+          <tr><th>أندرويد</th><td>7.0 أو أحدث</td></tr>
+          <tr><th>بصمة الملف (SHA-256)</th><td class="hash">{sha}</td></tr>
+        </tbody>
+      </table>
+      <p class="spec-note">
+        هذه النسخة لهواتف 64-بت فقط، ولا يوجد حالياً ملف لهواتف 32-بت. البناء في اسم الملف
+        (<span dir="ltr">_4</span>) هو رقم إصدار التطبيق؛ رقم البناء الكامل <span dir="ltr">4011</span>
+        يضيف رمز المعمارية.
+      </p>
+    </section>
+
+    <section class="section" style="padding-block:34px 10px">
+      <div class="section-head">
+        <div>
+          <h2 class="sec">التثبيت على أندرويد</h2>
+          <p class="sec-sub">خمس خطوات، مرة واحدة.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>حمّل الملف واتركه في مجلد «التنزيلات» على الهاتف.</li>
+        <li>افتحه من إشعار التنزيل، أو من تطبيق «الملفات» › التنزيلات.</li>
+        <li>
+          إن منع الهاتف التثبيت برسالة «لأمانك، هاتفك لا يسمح بتثبيت تطبيقات مجهولة المصدر»:
+          اضغط «الإعدادات» في الرسالة نفسها، وفعّل «السماح من هذا المصدر» للتطبيق الذي فتحت منه
+          الملف (كروم أو «الملفات»)، ثم ارجع وأعد المحاولة. في أندرويد 7 يُفعّل الخيار مرة واحدة
+          من الإعدادات › الأمان › «مصادر غير معروفة».
+        </li>
+        <li>اضغط «تثبيت»، وانتظر حتى ينتهي، ثم «فتح».</li>
+        <li>بعد التثبيت لا يحتاج التطبيق اتصالاً بالإنترنت: النصوص كلها داخله.</li>
+      </ol>
+    </section>
+
+    <section class="prose" style="padding-block:24px 8px">
+      <h2>إن لم يكتمل التثبيت</h2>
+      <ul>
+        <li><b>«لم يتم تثبيت التطبيق»:</b> احذف نسخة قديمة مثبتة أولاً؛ النسختان لا تحملان التوقيع نفسه.</li>
+        <li><b>«التطبيق غير متوافق»:</b> الملف لهواتف <span dir="ltr">64-بت</span> وأندرويد 7.0 فأحدث فقط.</li>
+        <li><b>التحميل توقّف أو انقطع:</b> أعد التحميل من هذه الصفحة، وتأكد أن الحجم <span dir="ltr">{mib}</span> ميغابايت.</li>
+        <li><b>مساحة غير كافية:</b> فرّغ بعض المساحة ثم أعد المحاولة.</li>
+      </ul>
+    </section>
+
+    <section class="section" style="padding-top:14px">
+      <div class="dl">
+        <div class="txt">
+          <h3>لا تريد التثبيت؟</h3>
+          <p>كل النصوص تُقرأ هنا على الويب، بالبحث نفسه، دون تحميل شيء.</p>
+        </div>
+        <div class="dl-actions">
+          <a class="btn btn-gold" href={`${base}/library`}>افتح المكتبة</a>
+          <a class="btn btn-outline" href={`${base}/about`}>عن التطبيق</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
