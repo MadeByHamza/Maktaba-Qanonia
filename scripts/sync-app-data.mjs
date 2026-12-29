@@ -116,8 +116,15 @@ for (const p of dataPaths) {
 const missing = ORDER.filter((id) => !files[id]);
 if (missing.length) fail(`the app lists texts with no data file: ${missing.join(', ')}`);
 
+// The app may ship data files it does not put in the library (the repealed 1974
+// code lives in the bundle but is not one of the texts). Those are not a drift
+// risk: the site renders kDocOrder, and every id in it is checked above.
 const extra = Object.keys(files).filter((id) => !ORDER.includes(id));
-if (extra.length) fail(`the app has data files it does not list in kDocOrder: ${extra.join(', ')}`);
+if (extra.length) {
+  console.warn(
+    `[sync-app-data] the app carries data files it does not list in kDocOrder, left out of the site: ${extra.join(', ')}`,
+  );
+}
 
 // 4. Write the snapshot the site renders from, plus the manifest it reads.
 fs.mkdirSync(OUT, { recursive: true });
