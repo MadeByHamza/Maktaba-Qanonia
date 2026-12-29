@@ -41,6 +41,10 @@ type Manifest = {
   fetchedAt: string;
   order: string[];
   labels: Record<string, string>;
+  provenance: Record<
+    string,
+    { source: string; sourceShort: string; consolidation: string; bulletin: string; line: string }
+  >;
   counts: Record<string, number>;
   totals: { texts: number; articles: number };
 };
@@ -51,6 +55,9 @@ export const MANIFEST: Manifest = JSON.parse(
 
 export const ORDER = MANIFEST.order;
 const LABELS = MANIFEST.labels;
+
+/** Where each text comes from and when it was last consolidated, from the app's own data. */
+export const PROVENANCE = MANIFEST.provenance;
 
 // Book-spine tiles: the app's colours and letters (lib/screens/home_screen.dart, lib/theme.dart).
 // Six texts have no tile in the app yet; these reuse the same family so a tile is never invented
@@ -77,6 +84,15 @@ export const SPINE: Record<string, { color: string; letter: string }> = {
   societes: { color: '#3E2E4F', letter: 'ش' },
   organisation_judiciaire: { color: '#4A3B2A', letter: 'ت' },
 };
+
+const withoutProvenance = ORDER.filter((id) => !MANIFEST.provenance?.[id]?.line);
+if (withoutProvenance.length) {
+  throw new Error(
+    `The app carries texts with no provenance line: ${withoutProvenance.join(', ')}. ` +
+      'The sync reads assets/data/provenance.json and each consolidation date; ' +
+      'the build stops rather than show a row with no source.',
+  );
+}
 
 const withoutTile = ORDER.filter((id) => !SPINE[id]);
 if (withoutTile.length) {

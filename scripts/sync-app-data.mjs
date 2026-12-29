@@ -126,6 +126,47 @@ if (extra.length) {
   );
 }
 
+// 3b. The app's own provenance per text: where it came from and when it was last
+// consolidated. The library row shows this, so a reader knows what they are reading.
+const provRaw = await getText(raw('assets/data/provenance.json'));
+let prov;
+try {
+  prov = JSON.parse(provRaw);
+} catch (e) {
+  fail(`assets/data/provenance.json is not valid JSON (${e.message})`);
+}
+
+const MONTHS = ['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+const arDate = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return '';
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+};
+const boShort = (b) => {
+  const num = /الجريدة الرسمية عدد\s*([0-9]+)/.exec(b);
+  const greg = /\(([^)]*[0-9]{4})\)/.exec(b);
+  if (num && greg) return `الجريدة الرسمية عدد ${num[1]}، ${greg[1]}`;
+  if (num) return `الجريدة الرسمية عدد ${num[1]}`;
+  return b.length > 70 ? `${b.slice(0, 70)}…` : b;
+};
+
+const provenance = {};
+for (const id of ORDER) {
+  const doc = JSON.parse(files[id]).document ?? {};
+  const rec = prov[id] ?? {};
+  const source = (rec.source_name ?? '').trim();
+  // A row has one line to spare, so a long attribution is cut at the app's own
+  // separator rather than rewritten: «رئاسة النيابة العامة، وحدة الدراسات…» → «رئاسة النيابة العامة».
+  const sourceShort = source.split(/[—،(]/)[0].trim() || source;
+  const date = arDate((doc.consolidation_date ?? '').trim());
+  const bulletin = (rec.bulletin ?? '').trim();
+  let line;
+  if (date) line = sourceShort ? `المصدر: ${sourceShort} — تحين ${date}` : `تحين ${date}`;
+  else if (bulletin) line = `النص كما نُشر — ${boShort(bulletin)}`;
+  else line = 'النص كما نُشر';
+  provenance[id] = { source, sourceShort, consolidation: date, bulletin, line };
+}
+
 // 4. Write the snapshot the site renders from, plus the manifest it reads.
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) {
@@ -149,6 +190,7 @@ const manifest = {
   fetchedAt: new Date().toISOString(),
   order: ORDER,
   labels: LABELS,
+  provenance,
   counts,
   totals: { texts: ORDER.length, articles },
 };

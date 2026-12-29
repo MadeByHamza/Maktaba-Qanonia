@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { stats, SPINE, NUM } from '../lib/library';
+import { stats, SPINE, NUM, PROVENANCE } from '../lib/library';
 const { docs, articles } = stats();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       {docs.map((d) => (
         <a class="doc-row" href={`${base}/${d.id}`}>
           <span class="tile" style={`background:${SPINE[d.id].color}`}>{SPINE[d.id].letter}</span>
-          <span><span class="lbl">{d.label}</span><div class="full">{d.title}</div></span>
+          <span><span class="lbl">{d.label}</span><div class="full">{d.title}</div><div class="prov">{PROVENANCE[d.id].line}</div></span>
           <span class="count">{d.articles.length} مادة</span>
           <span class="chev">‹</span>
         </a>
