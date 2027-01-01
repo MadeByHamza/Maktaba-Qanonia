@@ -2,6 +2,8 @@
 
 @font-face{font-family:'Amiri';src:url('../assets/fonts/Amiri-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Amiri';src:url('../assets/fonts/Amiri-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Ruqaa';src:url('../assets/fonts/ArefRuqaa-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ruqaa';src:url('../assets/fonts/ArefRuqaa-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 @font-face{font-family:'PlexAr';src:url('../assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'PlexAr';src:url('../assets/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
 @font-face{font-family:'PlexAr';src:url('../assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
@@ -50,7 +52,7 @@ a{color:inherit}
 .site-header .wrap{display:flex;align-items:center;gap:26px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
 .brand img{height:27px;width:auto;display:block}
-.brand b{font-family:'Amiri';font-size:22px;font-weight:700;color:var(--emerald);line-height:1}
+.brand b{font-family:'Ruqaa';font-size:28px;font-weight:700;color:var(--emerald);line-height:1.2}
 .links{display:flex;gap:22px;font-size:14px;color:var(--fg-soft)}
 .links a{text-decoration:none;padding-block:6px}
 .links a.on{color:var(--emerald);font-weight:600;border-bottom:2px solid var(--gold)}
@@ -106,6 +108,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:14px 28px;flex-
 .foot-links a{color:var(--fg-mute);text-decoration:none;font-size:13px;transition:color .18s ease}
 .foot-links a:hover{color:var(--link)}
 .foot-links a.on{color:var(--link);font-weight:600}
+.foot-id span:first-child{font-family:'Ruqaa';font-size:16px;line-height:1.4}
 .foot-id{display:flex;gap:14px;align-items:center;color:var(--fg-mute);font-size:12.5px}
 
 .page-head{padding-block:42px 18px}
@@ -192,7 +195,7 @@ mark{background:var(--mark);color:#4A3A0E;padding:0 2px;border-radius:3px}
   .site-header .wrap{height:60px;gap:12px;position:relative}
   .brand{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;z-index:1}
   .header-cta{display:none}
-  .brand b{font-size:19px}
+  .brand b{font-size:24px}
   .brand img{height:23px}
   .links{display:none}
   .header-cta .btn{padding:8px 14px;font-size:12.5px}
